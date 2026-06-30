@@ -1,0 +1,281 @@
+.services-page {
+  --services-bg-top: #270044;
+  --services-bg-bottom: #270044;
+  --services-card-border: rgba(152, 147, 147, 0.951);
+  --services-card-bg: rgba(255, 255, 255, 0.05);
+  --services-text-strong: #f4f1f8;
+  --services-text-body: #fefdff;
+  --services-accent: #c93bf0;
+  --services-accent-glow: #e85bff;
+
+
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    120% 120% at 50% 0%,
+    var(--services-bg-top) 0%,
+    var(--services-bg-bottom) 70%
+  );
+  padding: 60px 24px;
+
+}
+
+.services-page,
+.services-page * {
+  box-sizing: border-box;
+}
+
+.services-page__inner {
+  width: 100%;
+  max-width: 1280px;
+}
+
+.services-page__title {
+  text-align: center;
+  color: var(--services-text-strong);
+  font-size: clamp(28px, 4vw, 44px);
+  
+  letter-spacing: 0.5px;
+  margin: 0 0 56px;
+}
+
+.services-page__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+   border-color: rgb(239, 232, 232);
+}
+
+.services-page__card {
+  --services-notch-radius: 54px;
+  --services-notch-offset: -29px;
+
+  position: relative;
+  z-index: 0;
+  min-height: 380px;
+  padding: 38px 34px 90px;
+  overflow: visible;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+   border-color: rgb(234, 228, 228);
+}
+
+.services-page__card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 1px solid var(--services-card-border);
+  border-radius: 26px;
+  background: var(--services-card-bg);
+  backdrop-filter: blur(6px);
+  -webkit-mask-image: radial-gradient(
+    circle var(--services-notch-radius) at calc(100% + var(--services-notch-offset)) calc(100% + var(--services-notch-offset)),
+    transparent calc(var(--services-notch-radius) - 1px),
+    #000 var(--services-notch-radius)
+  );
+  mask-image: radial-gradient(
+    circle var(--services-notch-radius) at calc(100% + var(--services-notch-offset)) calc(100% + var(--services-notch-offset)),
+    transparent calc(var(--services-notch-radius) - 1px),
+    #000 var(--services-notch-radius)
+  );
+  transition: border-color 0.35s ease;
+}
+
+.services-page__card::after {
+  content: "";
+  position: absolute;
+  right: calc((var(--services-notch-radius) + var(--services-notch-offset)) * -1);
+  bottom: calc((var(--services-notch-radius) + var(--services-notch-offset)) * -1);
+  z-index: 1;
+  width: calc(var(--services-notch-radius) * 2);
+  height: calc(var(--services-notch-radius) * 2);
+  pointer-events: none;
+  border: 1px solid var(--services-card-border);
+  border-radius: 50%;
+  transition: border-color 0.35s ease;
+}
+
+.services-page__card:hover,
+.services-page__card.is-active {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 50px -20px rgba(201, 59, 240, 0.5);
+}
+
+.services-page__card:hover::before,
+.services-page__card.is-active::before {
+  border-color: rgba(232, 91, 255, 0.45);
+}
+
+.services-page__card:hover::after,
+.services-page__card.is-active::after {
+  border-color: rgba(232, 91, 255, 0.45);
+}
+
+.services-page__card-heading {
+  color: var(--services-text-strong);
+  font-size: 26px;
+  
+  padding-bottom: 22px;
+  margin: 0 0 26px  ;
+  border-bottom: 1px solid var(--services-card-border);
+  
+}
+
+.services-page__card-body {
+  color: var(--services-text-body);
+  font-size: 17px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin: 0;
+}
+
+.services-page__card-arrow {
+  position: absolute;
+  right: -10px;
+  bottom: -10px;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--services-accent-glow),
+    var(--services-accent)
+  );
+  box-shadow: 0 10px 30px -6px rgba(201, 59, 240, 0.7);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.services-page__card-arrow:hover {
+  transform: scale(1.08) rotate(8deg);
+  box-shadow: 0 14px 40px -6px rgba(232, 91, 255, 0.9);
+}
+
+.services-page__card-arrow svg {
+  width: 30px;
+  height: 30px;
+  stroke: #ebe0e0;
+  stroke-width: 2.4;
+  fill: none;
+}
+
+.services-page__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 56px;
+}
+
+.services-page__dot {
+  width: 13px;
+  height: 13px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: rgba(208, 201, 201, 0.28);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.services-page__dot.is-active {
+  width: 46px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle at 30% 30%,
+    var(--services-accent-glow),
+    var(--services-accent)
+  );
+  box-shadow: 0 0 14px rgba(201, 59, 240, 0.6);
+}
+
+@media (max-width: 900px) {
+  .services-page__cards {
+    grid-template-columns: 1fr;
+    gap: 44px;
+  }
+}
+
+
+
+
+
+
+import { useState } from "react";
+import "./Services.css";
+
+const services = [
+  {
+    title: "UI/ UX Design",
+    body: "I specialize in creating intuitive and engaging digital experiences through user-centered UI/UX design. I have experience designing websites, web applications, and mobile interfaces across a variety of industries, from startups to established businesses. My focus is always on understanding user needs, simplifying complex interactions.",
+    label: "Open UI/UX Design",
+  },
+  {
+    title: "Web Design",
+    body: "I specialize in developing websites using Webflow, a powerful platform that allows for easy customization and responsive design. I have experience building websites for a variety of industries, from small businesses to large corporations. My focus is always on creating functional and smooth websites that generate traffic.",
+    label: "Open Web Design",
+  },
+  {
+    title: "Graphic Design",
+    body: "I specialize in creating impactful visual designs that help brands communicate their message effectively. I have experience designing a wide range of creative assets, including brand identities, marketing materials, social media graphics, and promotional content for businesses across various industries. My focus is always on delivering visually compelling designs.",
+    label: "Open Graphic Design",
+  },
+];
+
+export default function Services() {
+  const [activeDot, setActiveDot] = useState(0);
+
+  return (
+    <section className="services-page">
+      <div className="services-page__inner">
+        <h1 className="services-page__title">My Services</h1>
+
+        <div className="services-page__cards">
+          {services.map((service, index) => {
+            const isActive = activeDot === index;
+
+            return (
+              <article
+                className={`services-page__card ${isActive ? "is-active" : ""}`}
+                key={service.title}
+                onClick={() => setActiveDot(index)}
+                onMouseEnter={() => setActiveDot(index)}
+              >
+                <h2 className="services-page__card-heading">{service.title}</h2>
+                <p className="services-page__card-body">{service.body}</p>
+
+                <button className="services-page__card-arrow" aria-label={service.label}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      d="M7 17L17 7M17 7H8M17 7v9"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+                  </svg>
+                </button>
+              </article>
+            );
+          })}
+        </div>
+
+        <div className="services-page__dots">
+          {services.map((service, index) => (
+            <button
+              className={`services-page__dot ${activeDot === index ? "is-active" : ""}`}
+              type="button"
+              aria-label={`View ${service.title}`}
+              key={service.title}
+              onClick={() => setActiveDot(index)}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,80 @@
+ 
+ @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap');
+ @import "tailwindcss"; 
+* {
+  
+  font-family: "Montserrat", sans-serif;
+  
+} 
+
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: red;
+   font-family: "Montserrat", sans-serif;
+   
+  
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+} 
+
+img {
+  display: block;
+}
+
+.portfolio-app {
+  min-height: 100vh;
+  padding: 20px;
+  color: #fff;
+  background: #090011;
+}
+
+.portfolio-stack {
+  width: min(100%, 1400px);
+  margin: 0 auto;
+  display: grid;
+  gap: 40px;
+}
+
+.portfolio-section {
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.portfolio-section--dark {
+  color: #fff;
+  background: #2d004d;
+}
+
+.portfolio-section--light {
+  color: #09000f;
+  background: linear-gradient(115deg, #f4f4f4 0%, #f8efff 100%);
+}
+
+.portfolio-section--services,
+.portfolio-section--testimonials {
+  overflow: visible;
+}
+
+@media (max-width: 700px) {
+  .portfolio-app {
+    padding: 12px;
+  }
+
+  .portfolio-stack {
+    gap: 24px;
+  }
+
+  .portfolio-section {
+    border-radius: 18px;
+  }
+} 
